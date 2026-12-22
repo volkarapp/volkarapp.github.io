@@ -210,7 +210,7 @@ footer .mail{margin-left:auto}
   <footer>
     <a href="#"><span class="ko">사용법</span><span class="en">Guide</span></a>
     <a href="#" data-blog><span class="ko">블로그</span><span class="en">Blog</span></a>
-    <a href="#" data-privacy><span class="ko">개인정보 처리방침</span><span class="en">Privacy Policy</span></a>
+    <a href="privacy/" data-privacy><span class="ko">개인정보 처리방침</span><span class="en">Privacy Policy</span></a>
     <a class="mail" href="mailto:spillcontact1@gmail.com">spillcontact1@gmail.com</a>
   </footer>
 </section>
@@ -221,7 +221,6 @@ footer .mail{margin-left:auto}
   document.querySelector('[data-main]').textContent=en?'Download for '+main:main+'용 내려받기';
   document.querySelector('.also').innerHTML=(en?'Free · Also for ':'무료 · ')+'<a href="#">'+other+(en?'':'용')+'</a>';
   document.querySelector('[data-privacy]').href=en?'privacy/en.html':'privacy/';
-  document.querySelector('[data-blog]').href='blog/';
   if(en) document.querySelectorAll('[data-en]').forEach(function(e){e.alt=e.dataset.en});
   if(en) document.querySelectorAll('picture source,.app img,.shot img').forEach(function(e){['src','srcset'].forEach(function(a){var v=e.getAttribute(a);if(v)e.setAttribute(a,v.replace('-ko.png','-en.png'))})});
 })();
