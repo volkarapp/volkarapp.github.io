@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>볼카르 Volkar</title>
+<link rel="icon" href="assets/icon.svg">
+<script>if(/[?&]en\b/.test(location.search)){document.documentElement.lang='en';document.title='Volkar'}</script>
+<style>
+@font-face{font-family:"Gowun Dodum";src:url(assets/GowunDodum-page.woff) format("woff");font-display:swap}
+:root{--bg:#F6F5F3;--ink:#1D1D1F;--soft:#66666C;--accent:#F0560A;--edge:clamp(32px,5.4vw,140px);--shadow:0 0 0 1px rgba(60,30,10,.07),0 4px 10px rgba(70,25,0,.07),0 30px 70px rgba(70,25,0,.18)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Gowun Dodum",-apple-system,"Malgun Gothic",sans-serif;font-size:19px;line-height:1.65;overflow-x:clip;word-break:keep-all}
+html:lang(ko) .en,html:lang(en) .ko{display:none!important}
+a{color:inherit;text-underline-offset:4px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:8px}
+img{display:block;width:100%}
+h2{font-weight:400;font-size:clamp(32px,3.9vw,64px);line-height:1.22;letter-spacing:-.035em;text-wrap:balance}
+h2+p{margin-top:26px;max-width:31em;line-height:1.85;color:#55555B;text-wrap:pretty}
+.app{display:block;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);background:var(--bg)}
+.app img{height:100%;object-fit:cover;object-position:50% 0}
+/* 첫 화면 (hero/v4 확정본) */
+.hero{position:relative;height:100vh;min-height:640px}
+.plane{position:absolute;inset:0}
+.plane svg{display:block;width:100%;height:100%;fill:var(--accent)}
+.icon{position:absolute;left:var(--edge);top:36px;width:40px;height:40px}
+.lang{position:absolute;right:var(--edge);top:40px;font-size:19px;font-weight:700;color:#fff;z-index:2;line-height:1.4}
+.lang a{text-decoration:none}
+.lang .guide{margin-right:34px}
+html:lang(ko) .lang [data-l=ko],html:lang(en) .lang [data-l=en]{text-decoration:underline;text-decoration-thickness:2px}
+.side{position:absolute;left:var(--edge);top:50%;transform:translateY(-50%)}
+.mark{display:block;width:clamp(250px,27vw,520px);fill:var(--accent);overflow:visible}
+.btn{display:inline-flex;align-items:center;height:56px;padding:0 30px;border-radius:999px;background:#2B2B2E;color:var(--bg);font-size:18px;text-decoration:none;white-space:nowrap;transition:transform .2s cubic-bezier(.3,1.4,.5,1)}
+.btn:hover{transform:translateY(-2px)}
+.side .btn{margin-top:44px}
+.also{margin-top:18px;font-size:15px;color:var(--soft)}
+.shot{position:absolute;right:var(--edge);top:50%;transform:translateY(-50%);width:50vw;max-width:calc((100vh - 200px)*1.436);border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px rgba(60,30,10,.08),0 4px 10px rgba(70,25,0,.10),0 30px 70px rgba(70,25,0,.26)}
+/* 1 같은 노트 */
+.s1{position:relative;padding:40px var(--edge) 0}
+.s1 .flow{position:absolute;left:0;top:-1px;width:100%;height:clamp(520px,52vw,940px);fill:var(--accent)}
+.s1 .pair{position:relative;display:grid;grid-template-columns:repeat(24,1fr);align-items:start}
+.s1 .note{grid-area:1/1/2/19;aspect-ratio:1000/720}
+.s1 .phone{grid-area:1/18/3/25;aspect-ratio:390/844;margin-top:14vw;border-radius:34px}
+.s1 .txt{grid-area:2/1/3/17;padding-top:64px}
+.flow .n{display:none}
+/* 2 체크리스트 */
+.s2{padding:clamp(120px,15vw,240px) var(--edge) 0;display:grid;grid-template-columns:repeat(24,1fr);grid-template-rows:auto 1fr}
+.s2 .txt{grid-area:1/1/2/11}
+.s2 .shop{grid-area:1/12/3/25;aspect-ratio:760/800}
+.s2 .cal{grid-area:2/1/3/11;align-self:end;margin:64px 0 0}
+/* 3 AI */
+.s3{padding:clamp(120px,15vw,240px) var(--edge) 0;display:grid;grid-template-columns:repeat(24,1fr);grid-template-rows:auto 1fr}
+.s3 .txt{grid-area:1/15/2/25}
+.s3 .md{grid-area:2/15/3/25;align-self:end;padding:44px 0 12px}
+.md b{display:block;font-weight:400;font-size:17px;color:var(--soft);margin-bottom:14px}
+.md pre{font:inherit;font-size:clamp(17px,1.45vw,24px);line-height:1.75;white-space:pre-wrap}
+.s3 .res{grid-area:1/1/3/14;aspect-ratio:760/775}
+/* 4 가져오고 나누기 */
+.s4{padding:clamp(120px,15vw,240px) var(--edge) 0;display:grid;grid-template-columns:repeat(24,1fr);align-items:start}
+.s4 .txt{grid-area:1/1/2/14}
+.s4 .xls{grid-area:2/1/3/16;aspect-ratio:640/612;margin-top:clamp(48px,5vw,84px)}
+.s4 .qr{grid-area:1/17/3/25;align-self:end;border-radius:20px}
+/* 질문 */
+.faq{padding:clamp(120px,15vw,240px) var(--edge) 0;display:grid;grid-template-columns:repeat(24,1fr)}
+.faq h2{grid-column:1/9}
+.faq div{grid-column:10/25}
+details{border-bottom:1px solid #D9D6D1}
+summary{cursor:pointer;list-style:none;padding:24px 0;font-size:22px;line-height:1.4;display:flex;justify-content:space-between;gap:24px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--accent);font-size:26px;line-height:1.1}
+details[open] summary::after{content:"\2212"}
+details p{padding:0 0 28px;max-width:36em;color:var(--soft)}
+/* 내려받기 · 맨 아래 */
+.end{position:relative;margin-top:clamp(120px,14vw,220px);padding:0 var(--edge)}
+.end .flow{position:absolute;left:0;bottom:0;width:100%;height:100%;fill:var(--accent)}
+.end .get{position:relative;padding-bottom:clamp(180px,20vw,320px)}
+.end .btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:44px}
+.end .mac{margin-top:18px;font-size:16px;color:var(--soft)}
+footer{position:relative;display:flex;flex-wrap:wrap;gap:12px 34px;padding:0 0 40px;font-size:16px}
+footer a{text-decoration:none}footer a:hover{text-decoration:underline}
+footer .mail{margin-left:auto}
+@media (max-width:1060px){.lang{font-size:17px}.lang .guide{margin-right:20px}}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+@media (max-width:900px){
+  :root{--edge:28px}
+  body{font-size:17px}
+  h2{font-size:33px}h2+p{margin-top:18px;line-height:1.8}
+  .hero{min-height:0;height:1090px}
+  .hero .plane{inset:478px 0 -1px 0;background:var(--accent)}.hero .plane svg{display:none}
+  .icon{top:26px;width:34px;height:34px}
+  .lang{top:30px;font-size:16px;color:var(--ink)}.lang .guide{margin-right:22px}
+  .side{top:108px;transform:none}
+  .mark{width:250px;height:100px}
+  .side .btn{margin-top:36px}.btn{height:52px;font-size:17px}
+  .also{margin-top:14px}
+  .shot{right:auto;left:50%;top:392px;transform:translateX(-50%);width:300px;max-width:none;border-radius:28px}
+  .flow .w{display:none}.flow .n{display:inline}.s1{padding-top:200px}.s1 .flow{height:170px}
+  .s1 .txt{padding:0}
+  .s1 .note{width:620px;margin-top:40px}
+  .s1 .phone{width:210px;margin:-190px 0 0 auto;border-radius:24px;position:relative}.s1 .pair{display:flex;flex-direction:column}.s1 .txt{order:-1}
+  .s2,.s3,.s4,.faq{display:block;padding-top:130px}
+  .s2 .shop{aspect-ratio:390/815;margin-top:40px}.s2 .cal{margin:28px 0 0}
+  .s2 .app,.s3 .app,.s4 .app{max-width:520px}
+  .s3 .txt{margin-bottom:36px}.s3 .md{padding:0}.s3 .res{aspect-ratio:390/770;margin-top:40px}
+  .s4 .xls{aspect-ratio:390/612;margin:40px 0 0}.s4 .qr{margin-top:28px}
+  .faq div{margin-top:24px}summary{font-size:19px;padding:20px 0}
+  .end{margin-top:130px}.end .get{padding-bottom:200px}
+  footer{gap:12px 26px}footer .mail{margin-left:0;width:100%}
+}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+  <div class="plane"><svg viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true"><path d="M1030 0C1010 250 900 330 760 440C600 566 690 690 500 742C330 788 215 800 190 901H1440V0Z"/></svg></div>
+  <img class="icon" src="assets/icon.svg" alt="">
+  <nav class="lang"><a class="guide" href="#"><span class="ko">사용법</span><span class="en">Guide</span></a><a href="?" data-l="ko">한국어</a> · <a href="?en" data-l="en">English</a></nav>
+  <div class="side">
+    <h1 aria-label="Volkar"><svg class="mark" viewBox="17.7 -110.3 536.8 111.6" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path d="M111.64 -67.91Q108.06 -67.91 105.15 -69.4Q102.24 -70.9 100.3 -73.43L64.33 -12.84Q60.3 -5.97 56.87 -2.99Q53.43 0 49.1 0Q44.48 0 41.72 -3.06Q38.96 -6.12 37.76 -12.84L25.22 -81.79Q24.78 -84.48 23.58 -86.12Q22.39 -87.76 20.45 -89.7Q18.96 -91.04 18.36 -91.87Q17.76 -92.69 17.76 -93.88Q17.01 -99.4 24.33 -99.4H61.64Q65.07 -99.4 66.87 -97.99Q68.66 -96.57 68.51 -94.18Q68.51 -92.84 67.99 -91.94Q67.46 -91.04 66.27 -89.7Q64.93 -88.21 64.18 -86.87Q63.43 -85.52 63.43 -83.58Q63.43 -82.69 63.58 -82.09L69.25 -47.31L89.1 -82.54Q94.33 -92.09 99.4 -96.04Q104.48 -100 111.94 -100Q118.81 -100 122.91 -96.04Q127.01 -92.09 127.01 -85.07Q127.01 -79.7 124.7 -75.82Q122.39 -71.94 118.81 -69.93Q115.22 -67.91 111.64 -67.91Z"/><path d="M205.72 -49.25Q205.72 -44.78 204.52 -39.25Q201.69 -27.01 193.93 -17.84Q186.16 -8.66 174.9 -3.66Q163.63 1.34 150.49 1.34Q129.75 1.34 119.82 -6.94Q109.9 -15.22 109.9 -28.96Q109.9 -33.58 111.09 -39.25Q113.93 -50.9 121.91 -59.93Q129.9 -68.96 141.46 -73.96Q153.03 -78.96 166.16 -78.96Q186.46 -78.96 196.09 -70.75Q205.72 -62.54 205.72 -49.25ZM150.79 -38.96Q146.01 -23.43 146.01 -17.16Q146.01 -13.88 147.06 -12.76Q148.1 -11.64 149.9 -11.64Q153.03 -11.34 156.39 -17.01Q159.75 -22.69 164.82 -39.1Q169.45 -53.58 169.45 -60.15Q169.45 -63.28 168.48 -64.48Q167.51 -65.67 165.72 -65.67Q162.58 -65.67 159.07 -60.07Q155.57 -54.48 150.79 -38.96Z"/><path d="M270.79 -98.06Q270.79 -94.78 269.75 -91.64L246.31 -15.52Q245.87 -13.73 245.87 -12.39Q245.87 -10.45 246.61 -9.33Q247.36 -8.21 248.7 -7.16Q249.75 -6.12 250.19 -5.45Q250.64 -4.78 250.34 -3.73Q249.6 -1.79 247.36 -0.9Q245.12 0 240.49 0H206.46Q202.58 0 200.79 -1.27Q199 -2.54 199.6 -4.63Q200.19 -6.42 202.73 -7.76Q204.97 -8.96 206.46 -10.6Q207.96 -12.24 209 -15.82L231.69 -90.3Q232.13 -91.64 232.13 -92.54Q232.13 -94.18 231.31 -95.22Q230.49 -96.27 229.15 -97.31Q227.66 -98.51 226.99 -99.4Q226.31 -100.3 226.76 -101.79Q227.66 -105.22 236.16 -107.76Q244.67 -110.3 253.93 -110.3Q262.58 -110.3 266.69 -107.01Q270.79 -103.73 270.79 -98.06Z"/><path d="M368.25 -62.84Q368.25 -55.67 363.93 -51.64Q359.6 -47.61 352.58 -47.61Q346.31 -47.61 342.88 -50.82Q339.45 -54.03 339.6 -58.06Q338.1 -58.36 337.06 -56.87Q336.01 -55.37 334.82 -51.04Q334.07 -48.21 331.99 -45.82Q342.13 -45.07 347.06 -41.19Q351.99 -37.31 351.99 -31.19Q351.99 -28.21 350.94 -25.22L349.75 -20.6Q349.45 -19.85 349.45 -18.66Q349.45 -16.57 351.39 -16.57Q353.18 -16.57 354.45 -18.13Q355.72 -19.7 356.16 -19.7Q356.91 -19.7 357.36 -18.73Q357.81 -17.76 357.81 -16.42Q357.96 -12.09 355.19 -7.99Q352.43 -3.88 346.84 -1.27Q341.24 1.34 333.33 1.34Q323.78 1.34 317.43 -3.43Q311.09 -8.21 311.09 -15.97Q311.09 -18.81 312.28 -22.39L315.12 -29.85Q315.87 -32.54 315.87 -33.73Q315.87 -35.67 314.6 -36.57Q313.33 -37.46 310.64 -37.46H307.66L300.94 -15.52Q300.49 -13.73 300.49 -12.39Q300.49 -10.45 301.24 -9.33Q301.99 -8.21 303.33 -7.16Q304.37 -6.12 304.82 -5.45Q305.27 -4.78 304.97 -3.73Q304.22 -1.79 301.99 -0.9Q299.75 0 295.12 0H261.09Q257.21 0 255.42 -1.27Q253.63 -2.54 254.22 -4.63Q254.82 -6.42 257.36 -7.76Q259.6 -8.96 261.09 -10.6Q262.58 -12.24 263.63 -15.82L286.31 -90.3Q286.76 -91.64 286.76 -92.54Q286.76 -94.18 285.94 -95.22Q285.12 -96.27 283.78 -97.31Q282.28 -98.51 281.61 -99.4Q280.94 -100.3 281.39 -101.79Q282.28 -105.22 290.79 -107.76Q299.3 -110.3 308.55 -110.3Q317.21 -110.3 321.24 -107.09Q325.27 -103.88 325.27 -98.21Q325.27 -94.78 324.22 -91.64L311.24 -49.25H316.16Q319.15 -49.25 321.01 -51.04Q322.88 -52.84 323.93 -56.27Q327.66 -67.31 333.63 -73.13Q339.6 -78.96 349.45 -78.96Q357.96 -78.96 363.1 -74.25Q368.25 -69.55 368.25 -62.84Z"/><path d="M456.31 -53.28Q456.31 -48.36 454.52 -42.09L448.4 -21.49Q448.25 -20.9 448.25 -20Q448.25 -17.61 450.19 -17.61Q451.99 -17.61 453.25 -19.18Q454.52 -20.75 454.97 -20.75Q455.72 -20.75 456.24 -19.7Q456.76 -18.66 456.76 -17.31Q456.91 -13.28 453.7 -9.1Q450.49 -4.93 445.12 -2.24Q439.75 0.45 433.33 0.45Q425.57 0.45 420.04 -2.39Q414.52 -5.22 412.43 -10.75Q407.96 -5.37 401.84 -2.46Q395.72 0.45 388.7 0.45Q380.79 0.45 375.42 -2.61Q370.04 -5.67 367.43 -10.52Q364.82 -15.37 364.82 -20.75Q364.82 -23.13 365.27 -25.37Q367.66 -35.67 375.64 -40.9Q383.63 -46.12 394.67 -46.12Q407.06 -46.12 419 -42.24L422.73 -52.09Q424.67 -58.36 424.67 -61.79Q424.52 -65.37 422.28 -67.16Q420.04 -68.96 415.42 -68.96Q416.31 -66.57 416.31 -64.03Q416.31 -58.51 412.13 -54.48Q407.96 -50.45 400.19 -50.45Q392.88 -50.45 388.78 -53.66Q384.67 -56.87 384.67 -61.64Q384.67 -69.1 393.03 -74.03Q401.39 -78.96 418.55 -78.96Q435.72 -78.96 446.01 -72.61Q456.31 -66.27 456.31 -53.28ZM400.79 -23.58Q400.79 -21.19 401.91 -19.7Q403.03 -18.21 405.12 -18.21Q407.06 -18.21 409.37 -19.78Q411.69 -21.34 412.73 -24.48L415.87 -33.28Q413.33 -33.73 410.19 -33.73Q406.01 -33.73 403.4 -30.52Q400.79 -27.31 400.79 -23.58Z"/><path d="M554.52 -61.34Q554.52 -58.51 553.93 -56.12Q552.43 -50 548.25 -46.72Q544.07 -43.43 538.25 -43.43Q532.58 -43.43 529.67 -46.12Q526.76 -48.81 524.52 -53.28Q523.33 -55.82 522.28 -57.01Q521.24 -58.21 519.9 -58.21Q518.4 -58.21 517.28 -57.01Q516.16 -55.82 515.27 -52.84L503.78 -15.52Q503.48 -14.78 503.48 -13.28Q503.48 -11.34 504.6 -10.07Q505.72 -8.81 507.66 -7.61Q509.45 -6.42 510.04 -5.67Q510.64 -4.93 510.49 -3.73Q510.19 -1.79 508.33 -0.9Q506.46 0 501.99 0H463.78Q459.9 0 458.18 -1.27Q456.46 -2.54 456.91 -4.63Q457.51 -6.42 460.04 -7.76Q462.28 -8.96 463.78 -10.6Q465.27 -12.24 466.31 -15.82L479.6 -58.96Q479.9 -59.7 479.9 -61.04Q479.9 -62.69 479.22 -63.58Q478.55 -64.48 477.06 -65.82Q475.57 -67.01 474.97 -67.91Q474.37 -68.81 474.82 -70.3Q475.72 -73.73 484.22 -76.34Q492.73 -78.96 501.99 -78.96Q508.1 -78.96 512.13 -76.19Q516.16 -73.43 517.36 -68.36Q524.52 -78.96 536.16 -78.96Q544.52 -78.96 549.52 -73.88Q554.52 -68.81 554.52 -61.34Z"/></svg></h1>
+    <a class="btn" href="#" data-main></a>
+    <p class="also"></p>
+  </div>
+  <picture class="shot"><source media="(max-width:900px)" srcset="assets/home-m-ko.png"><img src="assets/home-ko.png" alt="데스크톱의 볼카르 홈 화면" data-en="Volkar home screen on desktop"></picture>
+</section>
+
+<section class="s1">
+  <svg class="flow" viewBox="0 0 1440 750" preserveAspectRatio="none" aria-hidden="true"><path class="w" d="M190 0C165 150 330 250 560 290C860 342 1060 500 1200 640C1290 730 1380 750 1440 750V0Z"/><path class="n" d="M0 0V60C60 330 420 260 760 400C1060 530 1200 750 1440 750V0Z"/></svg>
+  <div class="pair">
+    <div class="app note"><img src="assets/note-ko.png" alt="데스크톱에서 연 제주 여행 노트" data-en="A Jeju travel note open on desktop"></div>
+    <div class="app phone"><img src="assets/note-m-ko.png" alt="모바일에서 연 같은 여행 노트" data-en="The same travel note on mobile"></div>
+    <div class="txt">
+      <h2><span class="ko">모바일과 데스크톱의 동기화</span><span class="en">Mobile and desktop, in sync</span></h2>
+    <p><span class="ko">내용을 작성하면 볼카르를 사용하는 기기들이 서로 동기화되어 어디서나 같은 화면을 볼 수 있습니다. 중앙 서버는 없고, 오가는 내용은 동기화 코드가 일치하는 기기에서만 확인할 수 있습니다. 모바일과 데스크톱은 용도에 맞게 설계되어 화면은 같아도 지원하는 기능은 다릅니다.</span><span class="en">When you write something, the devices you use Volkar on sync with each other, so you see the same screen everywhere. There is no central server, and what travels between devices can only be read on devices with a matching sync code. Mobile and desktop are each designed for how they are used, so the screens look the same but the features differ.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="s2">
+  <div class="txt">
+    <h2><span class="ko">바로 쓰는 체크리스트</span><span class="en">Checklists, ready to use</span></h2>
+    <p><span class="ko">일반 체크리스트와 이를 응용해 살 것을 정리하는 쇼핑 체크리스트, 매일 반복하는 일을 꾸준히 관리하는 루틴 체크리스트를 지원합니다.</span><span class="en">Volkar has a regular checklist, plus two built on it: a shopping checklist for things to buy, and a routine checklist for keeping up with what you do every day.</span></p>
+  </div>
+  <picture class="app shop"><source media="(max-width:900px)" srcset="assets/shop-m-ko.png"><img src="assets/shop-ko.png" alt="합계가 나오는 쇼핑 체크리스트" data-en="A shopping checklist with totals"></picture>
+  <picture class="app cal"><source media="(max-width:900px)" srcset="assets/cal-m-ko.png"><img src="assets/cal-ko.png" alt="한 날이 표시된 루틴 달력" data-en="A routine calendar with completed days marked"></picture>
+</section>
+
+<section class="s3">
+  <div class="txt">
+    <h2><span class="ko">사용하던 AI와의 연동</span><span class="en">Works with the AI you already use</span></h2>
+    <p><span class="ko">기본 파일 형식이 .md라서 어디서나 열리고, 사용하던 AI에도 쉽게 연결할 수 있습니다. 노트를 직접 작성하지 않아도 MCP 도구를 통해 AI에게 작성을 맡길 수 있습니다. AI 기능은 모바일과 데스크톱에서 각각 동작합니다.</span><span class="en">Notes are .md files by default, so they open anywhere and connect easily to the AI you already use. You don’t have to write every note yourself: through MCP tools, you can leave the writing to AI. AI features work separately on mobile and desktop.</span></p>
+  </div>
+  <div class="md">
+<b><span class="ko">금요일-집들이.md</span><span class="en">Friday-dinner.md</span></b>
+<pre class="ko">## 오늘 꼭
+- [ ] 초대할 사람에게 시간 알리기
+- [ ] 못 먹는 음식 물어보기
+## 목요일까지
+- [ ] 파스타 재료와 음료 사기
+- [ ] 거실 치우기
+## 당일
+- [ ] 음악 고르기
+- [ ] 파스타 만들기</pre>
+<pre class="en">## Today
+- [ ] Tell everyone what time to come
+- [ ] Ask about food allergies
+## By Thursday
+- [ ] Buy pasta and drinks
+- [ ] Tidy the living room
+## On the day
+- [ ] Pick the music
+- [ ] Cook the pasta</pre>
+  </div>
+  <picture class="app res"><source media="(max-width:900px)" srcset="assets/ai-m-ko.png"><img src="assets/ai-ko.png" alt="AI가 MCP 도구로 넣은 체크리스트" data-en="A checklist added through the MCP tool"></picture>
+</section>
+
+<section class="s4">
+  <div class="txt">
+    <h2><span class="ko">공유하기</span><span class="en">Sharing</span></h2>
+    <p><span class="ko">Word, PDF, Excel 같은 문서를 가져와 확인할 수 있습니다. 볼카르를 쓰는 사람끼리는 QR과 링크로 공유하고, 받은 사람도 볼카르에서 원본과 똑같은 내용을 볼 수 있습니다. 보낼 파일은 내 기기에서 잠가 중계 서버에 잠시 맡깁니다. 서버는 내용을 볼 수 없고, 받는 사람이 열면 지워지며 열지 않아도 7일 뒤에는 지워집니다.</span><span class="en">Bring in documents such as Word, PDF and Excel files and read them in Volkar. Share with other Volkar users by QR code or link, and they see exactly the same content as the original in their own Volkar. The file is locked on your device and held briefly on a relay server. The server can’t read it, and it is deleted once the recipient opens it, or after 7 days if nobody does.</span></p>
+  </div>
+  <picture class="app xls"><source media="(max-width:900px)" srcset="assets/xls-m-ko.png"><img src="assets/xls-ko.png" alt="엑셀 파일을 가져와 만든 표" data-en="A table brought in from an Excel file"></picture>
+  <div class="app qr"><img src="assets/qr-ko.png" alt="QR과 링크가 보이는 공유 화면" data-en="The share screen with a QR code and link"></div>
+</section>
+
+<section class="faq">
+  <h2><span class="ko">자주 묻는 질문</span><span class="en">Questions</span></h2>
+  <div>
+    <details open><summary><span class="ko">가입이 필요한가요? 돈이 드나요?</span><span class="en">Do I need an account? Does it cost anything?</span></summary>
+      <p><span class="ko">가입이 없습니다. 이름이나 이메일을 받지 않고, 설치하면 바로 씁니다. 무료입니다.</span><span class="en">There is no account. We don’t ask for your name or email. Install it and start. It is free.</span></p></details>
+    <details><summary><span class="ko">노트는 어디에 저장되나요?</span><span class="en">Where are my notes stored?</span></summary>
+      <p><span class="ko">내 기기 안에 저장됩니다. 데스크톱에서는 설정에서 저장할 폴더를 고를 수 있습니다.</span><span class="en">On your own device. On desktop, you can choose the folder in Settings.</span></p></details>
+    <details><summary><span class="ko">인터넷이 없어도 쓸 수 있나요?</span><span class="en">Does it work offline?</span></summary>
+      <p><span class="ko">됩니다. 노트가 기기 안에 있어 인터넷 없이도 읽고 씁니다. 동기화나 AI처럼 바깥과 주고받는 기능만 인터넷이 필요합니다.</span><span class="en">Yes. Your notes are on your device, so you can read and write without internet. Only features that reach outside, such as sync and AI, need a connection.</span></p></details>
+    <details><summary><span class="ko">동기화하면 다른 사람이 내 노트를 볼 수 있나요?</span><span class="en">Can anyone else read my notes when I sync?</span></summary>
+      <p><span class="ko">볼 수 없습니다. 내용은 보내기 전에 기기 안에서 잠그고, 여는 열쇠는 묶은 내 기기에만 있습니다. 볼카르를 만든 사람도 읽을 수 없습니다.</span><span class="en">No. Notes are locked on your device before they are sent, and only your linked devices hold the key. Not even the maker of Volkar can read them.</span></p></details>
+    <details><summary><span class="ko">실수로 지운 리스트를 되살릴 수 있나요?</span><span class="en">Can I get back a list I deleted?</span></summary>
+      <p><span class="ko">지운 리스트는 휴지통에 30일 동안 남습니다. 설정의 휴지통에서 [되돌리기]를 누르면 됩니다.</span><span class="en">Deleted lists stay in the trash for 30 days. Open Trash in Settings and restore them.</span></p></details>
+  </div>
+</section>
+</main>
+
+<section class="end">
+  <svg class="flow" viewBox="0 0 1440 620" preserveAspectRatio="none" aria-hidden="true"><path d="M1440 0C1400 170 1270 250 1080 290C820 345 760 440 520 470C290 498 90 480 0 560V620H1440Z"/></svg>
+  <div class="get">
+    <svg class="mark" viewBox="17.7 -110.3 536.8 111.6" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path d="M111.64 -67.91Q108.06 -67.91 105.15 -69.4Q102.24 -70.9 100.3 -73.43L64.33 -12.84Q60.3 -5.97 56.87 -2.99Q53.43 0 49.1 0Q44.48 0 41.72 -3.06Q38.96 -6.12 37.76 -12.84L25.22 -81.79Q24.78 -84.48 23.58 -86.12Q22.39 -87.76 20.45 -89.7Q18.96 -91.04 18.36 -91.87Q17.76 -92.69 17.76 -93.88Q17.01 -99.4 24.33 -99.4H61.64Q65.07 -99.4 66.87 -97.99Q68.66 -96.57 68.51 -94.18Q68.51 -92.84 67.99 -91.94Q67.46 -91.04 66.27 -89.7Q64.93 -88.21 64.18 -86.87Q63.43 -85.52 63.43 -83.58Q63.43 -82.69 63.58 -82.09L69.25 -47.31L89.1 -82.54Q94.33 -92.09 99.4 -96.04Q104.48 -100 111.94 -100Q118.81 -100 122.91 -96.04Q127.01 -92.09 127.01 -85.07Q127.01 -79.7 124.7 -75.82Q122.39 -71.94 118.81 -69.93Q115.22 -67.91 111.64 -67.91Z"/><path d="M205.72 -49.25Q205.72 -44.78 204.52 -39.25Q201.69 -27.01 193.93 -17.84Q186.16 -8.66 174.9 -3.66Q163.63 1.34 150.49 1.34Q129.75 1.34 119.82 -6.94Q109.9 -15.22 109.9 -28.96Q109.9 -33.58 111.09 -39.25Q113.93 -50.9 121.91 -59.93Q129.9 -68.96 141.46 -73.96Q153.03 -78.96 166.16 -78.96Q186.46 -78.96 196.09 -70.75Q205.72 -62.54 205.72 -49.25ZM150.79 -38.96Q146.01 -23.43 146.01 -17.16Q146.01 -13.88 147.06 -12.76Q148.1 -11.64 149.9 -11.64Q153.03 -11.34 156.39 -17.01Q159.75 -22.69 164.82 -39.1Q169.45 -53.58 169.45 -60.15Q169.45 -63.28 168.48 -64.48Q167.51 -65.67 165.72 -65.67Q162.58 -65.67 159.07 -60.07Q155.57 -54.48 150.79 -38.96Z"/><path d="M270.79 -98.06Q270.79 -94.78 269.75 -91.64L246.31 -15.52Q245.87 -13.73 245.87 -12.39Q245.87 -10.45 246.61 -9.33Q247.36 -8.21 248.7 -7.16Q249.75 -6.12 250.19 -5.45Q250.64 -4.78 250.34 -3.73Q249.6 -1.79 247.36 -0.9Q245.12 0 240.49 0H206.46Q202.58 0 200.79 -1.27Q199 -2.54 199.6 -4.63Q200.19 -6.42 202.73 -7.76Q204.97 -8.96 206.46 -10.6Q207.96 -12.24 209 -15.82L231.69 -90.3Q232.13 -91.64 232.13 -92.54Q232.13 -94.18 231.31 -95.22Q230.49 -96.27 229.15 -97.31Q227.66 -98.51 226.99 -99.4Q226.31 -100.3 226.76 -101.79Q227.66 -105.22 236.16 -107.76Q244.67 -110.3 253.93 -110.3Q262.58 -110.3 266.69 -107.01Q270.79 -103.73 270.79 -98.06Z"/><path d="M368.25 -62.84Q368.25 -55.67 363.93 -51.64Q359.6 -47.61 352.58 -47.61Q346.31 -47.61 342.88 -50.82Q339.45 -54.03 339.6 -58.06Q338.1 -58.36 337.06 -56.87Q336.01 -55.37 334.82 -51.04Q334.07 -48.21 331.99 -45.82Q342.13 -45.07 347.06 -41.19Q351.99 -37.31 351.99 -31.19Q351.99 -28.21 350.94 -25.22L349.75 -20.6Q349.45 -19.85 349.45 -18.66Q349.45 -16.57 351.39 -16.57Q353.18 -16.57 354.45 -18.13Q355.72 -19.7 356.16 -19.7Q356.91 -19.7 357.36 -18.73Q357.81 -17.76 357.81 -16.42Q357.96 -12.09 355.19 -7.99Q352.43 -3.88 346.84 -1.27Q341.24 1.34 333.33 1.34Q323.78 1.34 317.43 -3.43Q311.09 -8.21 311.09 -15.97Q311.09 -18.81 312.28 -22.39L315.12 -29.85Q315.87 -32.54 315.87 -33.73Q315.87 -35.67 314.6 -36.57Q313.33 -37.46 310.64 -37.46H307.66L300.94 -15.52Q300.49 -13.73 300.49 -12.39Q300.49 -10.45 301.24 -9.33Q301.99 -8.21 303.33 -7.16Q304.37 -6.12 304.82 -5.45Q305.27 -4.78 304.97 -3.73Q304.22 -1.79 301.99 -0.9Q299.75 0 295.12 0H261.09Q257.21 0 255.42 -1.27Q253.63 -2.54 254.22 -4.63Q254.82 -6.42 257.36 -7.76Q259.6 -8.96 261.09 -10.6Q262.58 -12.24 263.63 -15.82L286.31 -90.3Q286.76 -91.64 286.76 -92.54Q286.76 -94.18 285.94 -95.22Q285.12 -96.27 283.78 -97.31Q282.28 -98.51 281.61 -99.4Q280.94 -100.3 281.39 -101.79Q282.28 -105.22 290.79 -107.76Q299.3 -110.3 308.55 -110.3Q317.21 -110.3 321.24 -107.09Q325.27 -103.88 325.27 -98.21Q325.27 -94.78 324.22 -91.64L311.24 -49.25H316.16Q319.15 -49.25 321.01 -51.04Q322.88 -52.84 323.93 -56.27Q327.66 -67.31 333.63 -73.13Q339.6 -78.96 349.45 -78.96Q357.96 -78.96 363.1 -74.25Q368.25 -69.55 368.25 -62.84Z"/><path d="M456.31 -53.28Q456.31 -48.36 454.52 -42.09L448.4 -21.49Q448.25 -20.9 448.25 -20Q448.25 -17.61 450.19 -17.61Q451.99 -17.61 453.25 -19.18Q454.52 -20.75 454.97 -20.75Q455.72 -20.75 456.24 -19.7Q456.76 -18.66 456.76 -17.31Q456.91 -13.28 453.7 -9.1Q450.49 -4.93 445.12 -2.24Q439.75 0.45 433.33 0.45Q425.57 0.45 420.04 -2.39Q414.52 -5.22 412.43 -10.75Q407.96 -5.37 401.84 -2.46Q395.72 0.45 388.7 0.45Q380.79 0.45 375.42 -2.61Q370.04 -5.67 367.43 -10.52Q364.82 -15.37 364.82 -20.75Q364.82 -23.13 365.27 -25.37Q367.66 -35.67 375.64 -40.9Q383.63 -46.12 394.67 -46.12Q407.06 -46.12 419 -42.24L422.73 -52.09Q424.67 -58.36 424.67 -61.79Q424.52 -65.37 422.28 -67.16Q420.04 -68.96 415.42 -68.96Q416.31 -66.57 416.31 -64.03Q416.31 -58.51 412.13 -54.48Q407.96 -50.45 400.19 -50.45Q392.88 -50.45 388.78 -53.66Q384.67 -56.87 384.67 -61.64Q384.67 -69.1 393.03 -74.03Q401.39 -78.96 418.55 -78.96Q435.72 -78.96 446.01 -72.61Q456.31 -66.27 456.31 -53.28ZM400.79 -23.58Q400.79 -21.19 401.91 -19.7Q403.03 -18.21 405.12 -18.21Q407.06 -18.21 409.37 -19.78Q411.69 -21.34 412.73 -24.48L415.87 -33.28Q413.33 -33.73 410.19 -33.73Q406.01 -33.73 403.4 -30.52Q400.79 -27.31 400.79 -23.58Z"/><path d="M554.52 -61.34Q554.52 -58.51 553.93 -56.12Q552.43 -50 548.25 -46.72Q544.07 -43.43 538.25 -43.43Q532.58 -43.43 529.67 -46.12Q526.76 -48.81 524.52 -53.28Q523.33 -55.82 522.28 -57.01Q521.24 -58.21 519.9 -58.21Q518.4 -58.21 517.28 -57.01Q516.16 -55.82 515.27 -52.84L503.78 -15.52Q503.48 -14.78 503.48 -13.28Q503.48 -11.34 504.6 -10.07Q505.72 -8.81 507.66 -7.61Q509.45 -6.42 510.04 -5.67Q510.64 -4.93 510.49 -3.73Q510.19 -1.79 508.33 -0.9Q506.46 0 501.99 0H463.78Q459.9 0 458.18 -1.27Q456.46 -2.54 456.91 -4.63Q457.51 -6.42 460.04 -7.76Q462.28 -8.96 463.78 -10.6Q465.27 -12.24 466.31 -15.82L479.6 -58.96Q479.9 -59.7 479.9 -61.04Q479.9 -62.69 479.22 -63.58Q478.55 -64.48 477.06 -65.82Q475.57 -67.01 474.97 -67.91Q474.37 -68.81 474.82 -70.3Q475.72 -73.73 484.22 -76.34Q492.73 -78.96 501.99 -78.96Q508.1 -78.96 512.13 -76.19Q516.16 -73.43 517.36 -68.36Q524.52 -78.96 536.16 -78.96Q544.52 -78.96 549.52 -73.88Q554.52 -68.81 554.52 -61.34Z"/></svg>
+    <div class="btns"><a class="btn" href="#"><span class="ko">Windows용 내려받기</span><span class="en">Download for Windows</span></a><a class="btn" href="#"><span class="ko">Android용 내려받기</span><span class="en">Download for Android</span></a></div>
+    <p class="mac"><span class="ko">macOS 판은 준비 중입니다.</span><span class="en">macOS is on the way.</span></p>
+  </div>
+  <footer>
+    <a href="#"><span class="ko">사용법</span><span class="en">Guide</span></a>
+    <a href="#" data-blog><span class="ko">블로그</span><span class="en">Blog</span></a>
+    <a href="#" data-privacy><span class="ko">개인정보 처리방침</span><span class="en">Privacy Policy</span></a>
+    <a class="mail" href="mailto:spillcontact1@gmail.com">spillcontact1@gmail.com</a>
+  </footer>
+</section>
+<script>
+(function(){
+  var en=document.documentElement.lang==='en', phone=/Android/i.test(navigator.userAgent)||matchMedia('(max-width:900px)').matches;
+  var main=phone?'Android':'Windows', other=phone?'Windows':'Android';
+  document.querySelector('[data-main]').textContent=en?'Download for '+main:main+'용 내려받기';
+  document.querySelector('.also').innerHTML=(en?'Free · Also for ':'무료 · ')+'<a href="#">'+other+(en?'':'용')+'</a>';
+  document.querySelector('[data-privacy]').href=en?'privacy/en.html':'privacy/';
+  document.querySelector('[data-blog]').href='blog/';
+  if(en) document.querySelectorAll('[data-en]').forEach(function(e){e.alt=e.dataset.en});
+  if(en) document.querySelectorAll('picture source,.app img,.shot img').forEach(function(e){['src','srcset'].forEach(function(a){var v=e.getAttribute(a);if(v)e.setAttribute(a,v.replace('-ko.png','-en.png'))})});
+})();
+</script>
+</body>
+</html>
